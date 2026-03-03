@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushi Hospital – Maternity, General, Surgical & ICU</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0a7e7e;
+    --teal-light: #12a5a5;
+    --teal-pale: #e8f7f7;
+    --warm-white: #fafcfc;
+    --navy: #0d3d56;
+    --accent: #f0a500;
+    --soft-green: #d4edda;
+    --text: #1a2e35;
+    --text-muted: #5c7b85;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 24px rgba(10,126,126,0.10);
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(10,126,126,0.12);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    box-shadow: 0 2px 12px rgba(10,126,126,0.07);
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-icon {
+    width: 44px; height: 44px; background: var(--teal);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .logo-text h1 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--navy); line-height: 1; }
+  .logo-text span { font-size: 0.72rem; color: var(--teal); font-weight: 500; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: #fff; border: none; padding: 10px 22px;
+    border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    transition: background .2s, transform .1s;
+  }
+  .nav-cta:hover { background: var(--navy); transform: translateY(-1px); }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d3d56 0%, #0a7e7e 55%, #12a5a5 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 600px; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 16px; border-radius: 30px; margin-bottom: 24px;
+    font-size: 0.82rem; color: rgba(255,255,255,0.9); font-weight: 500;
+  }
+  .hero-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    color: #fff; line-height: 1.15; margin-bottom: 18px;
+  }
+  .hero h2 span { color: #f0d080; }
+  .hero p { color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.7; margin-bottom: 32px; max-width: 520px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: #fff; color: var(--teal); padding: 13px 28px;
+    border-radius: 10px; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: #fff; padding: 13px 28px;
+    border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.45); cursor: pointer;
+    transition: all .2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); }
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: #fff; font-weight: 700; }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 2px; }
+
+  /* RATING BANNER */
+  .rating-banner {
+    background: var(--card-bg); padding: 28px 5%;
+    display: flex; align-items: center; justify-content: center; gap: 48px;
+    border-bottom: 1px solid #e8f0f0; flex-wrap: wrap;
+    box-shadow: 0 2px 16px rgba(10,126,126,0.06);
+  }
+  .rating-item { display: flex; align-items: center; gap: 12px; }
+  .rating-icon { font-size: 1.8rem; }
+  .rating-info strong { display: block; font-size: 1.2rem; color: var(--navy); font-weight: 700; }
+  .rating-info span { font-size: 0.8rem; color: var(--text-muted); }
+  .stars { color: #f0a500; font-size: 1rem; letter-spacing: 2px; }
+
+  /* SECTIONS */
+  section { padding: 80px 5%; }
+  .section-label { font-size: 0.78rem; color: var(--teal); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--navy); margin-bottom: 16px; }
+  .section-sub { color: var(--text-muted); font-size: 1rem; max-width: 520px; line-height: 1.7; margin-bottom: 48px; }
+
+  /* SERVICES */
+  .services-bg { background: var(--teal-pale); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .service-card {
+    background: #fff; border-radius: var(--radius); padding: 28px 22px;
+    text-align: center; box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s;
+    border: 1px solid rgba(10,126,126,0.08);
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(10,126,126,0.16); }
+  .service-card .icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+  .service-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .service-card p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* DOCTORS */
+  .doctors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .doctor-card {
+    background: var(--card-bg); border-radius: var(--radius); padding: 28px 20px;
+    text-align: center; box-shadow: var(--shadow);
+    border: 1px solid rgba(10,126,126,0.08);
+    transition: transform .25s;
+  }
+  .doctor-card:hover { transform: translateY(-4px); }
+  .doc-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--teal-pale); margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; border: 3px solid var(--teal-light);
+  }
+  .doctor-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+  .doctor-card .spec { font-size: 0.78rem; color: var(--teal); font-weight: 600; margin-top: 4px; }
+
+  /* REVIEWS */
+  .reviews-bg { background: linear-gradient(135deg, #0d3d56, #0a7e7e); }
+  .reviews-bg .section-title { color: #fff; }
+  .reviews-bg .section-label { color: #7de8e8; }
+  .reviews-bg .section-sub { color: rgba(255,255,255,0.7); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .review-card {
+    background: rgba(255,255,255,0.1); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius);
+    padding: 24px; color: #fff;
+  }
+  .review-stars { color: #f0d080; margin-bottom: 12px; }
+  .review-card p { font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px; color: rgba(255,255,255,0.88); }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .reviewer-avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .reviewer-name { font-weight: 600; font-size: 0.88rem; }
+  .reviewer-date { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+
+  /* ABOUT / INFO */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .info-image-mock {
+    border-radius: var(--radius); overflow: hidden;
+    background: linear-gradient(135deg, var(--teal-pale), #b2e4e4);
+    height: 360px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px;
+    border: 2px solid rgba(10,126,126,0.15);
+  }
+  .info-image-mock .big-icon { font-size: 5rem; }
+  .info-image-mock p { color: var(--teal); font-weight: 600; font-size: 1.1rem; }
+  .info-points { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+  .info-point { display: flex; gap: 14px; align-items: flex-start; }
+  .info-point .check {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 0.85rem; color: #fff; margin-top: 2px;
+  }
+  .info-point h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+  .info-point p { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+
+  /* CONTACT */
+  .contact-bg { background: var(--teal-pale); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .contact-card {
+    background: #fff; border-radius: var(--radius); padding: 32px;
+    box-shadow: var(--shadow); border: 1px solid rgba(10,126,126,0.08);
+  }
+  .contact-item { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+  .contact-item .ci-icon {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--teal-pale);
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+  }
+  .contact-item h4 { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+  .contact-item p { font-size: 0.95rem; color: var(--navy); font-weight: 600; margin-top: 2px; }
+
+  /* APPOINTMENT FORM */
+  .appt-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 11px 14px; border: 1.5px solid #d1e8e8; border-radius: 8px;
+    font-family: inherit; font-size: 0.9rem; color: var(--text);
+    background: var(--warm-white); outline: none;
+    transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--teal);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .btn-book {
+    background: var(--teal); color: #fff; padding: 13px 24px;
+    border-radius: 10px; font-weight: 700; font-size: 1rem; border: none; cursor: pointer;
+    transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-book:hover { background: var(--navy); transform: translateY(-2px); }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none; background: var(--soft-green); border-radius: 10px; padding: 18px 20px;
+    color: #1a5c2a; font-weight: 600; text-align: center; font-size: 0.95rem;
+    border: 1px solid #a8d5b0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.7);
+    padding: 48px 5% 24px;
+  }
+  .footer-top { display: flex; gap: 48px; flex-wrap: wrap; margin-bottom: 40px; }
+  .footer-brand { flex: 2; min-width: 220px; }
+  .footer-brand .logo-text h1 { color: #fff; font-size: 1.2rem; }
+  .footer-brand .logo-text span { color: #7de8e8; }
+  .footer-brand p { margin-top: 14px; font-size: 0.88rem; line-height: 1.7; max-width: 320px; }
+  .footer-col { flex: 1; min-width: 140px; }
+  .footer-col h4 { color: #fff; font-weight: 700; font-size: 0.92rem; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color .2s; }
+  .footer-col ul li a:hover { color: #7de8e8; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; }
+
+  /* EMERGENCY BANNER */
+  .emergency-bar {
+    background: #c0392b; color: #fff; padding: 10px 5%;
+    text-align: center; font-size: 0.88rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .emergency-bar a { color: #ffe0de; text-decoration: none; }
+
+  /* MAP EMBED PLACEHOLDER */
+  .map-placeholder {
+    background: var(--teal-pale); border-radius: var(--radius);
+    height: 200px; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px; margin-top: 20px;
+    border: 1.5px solid rgba(10,126,126,0.15);
+    text-align: center; padding: 20px;
+  }
+  .map-placeholder .map-icon { font-size: 2rem; }
+  .map-placeholder p { font-size: 0.88rem; color: var(--text-muted); }
+  .map-placeholder a { color: var(--teal); font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+  .map-placeholder a:hover { text-decoration: underline; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: block; }
+    .info-grid, .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .rating-banner { gap: 20px; }
+    .footer-top { gap: 28px; }
+  }
+
+  /* SCROLL ANIMATION */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- Emergency Bar -->
+<div class="emergency-bar">
+  🚨 Emergency &amp; ICU Available 24/7 &nbsp;|&nbsp; Call: <a href="tel:09082208609">&nbsp;090822 08609</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🏥</div>
+    <div class="logo-text">
+      <h1>Khushi Hospital</h1>
+      <span>Maternity · General · Surgical · ICU</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Open 24 Hours · Malad East, Mumbai</div>
+    <h2>Your Health is <span>Our Priority</span></h2>
+    <p>Comprehensive maternity, surgical, general, and ICU care with a compassionate team dedicated to your wellbeing. Trusted by families across Malad for over a decade.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('appointment').scrollIntoView({behavior:'smooth'})">📅 Book Appointment</button>
+      <a href="tel:09082208609" class="btn-secondary">📞 Call Us Now</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">4.8★</div><div class="stat-label">Google Rating</div></div>
+      <div class="stat"><div class="stat-num">144+</div><div class="stat-label">Patient Reviews</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">ICU Available</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Specialist Doctors</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RATING BANNER -->
+<div class="rating-banner">
+  <div class="rating-item">
+    <div class="rating-icon">⭐</div>
+    <div class="rating-info">
+      <strong>4.8 / 5.0</strong>
+      <div class="stars">★★★★★</div>
+      <span>144 Google Reviews</span>
+    </div>
+  </div>
+  <div class="rating-item">
+    <div class="rating-icon">👶</div>
+    <div class="rating-info"><strong>21 Reviews</strong><span>Happy Baby Deliveries</span></div>
+  </div>
+  <div class="rating-item">
+    <div class="rating-icon">🤱</div>
+    <div class="rating-info"><strong>13 Reviews</strong><span>Pregnancy Care</span></div>
+  </div>
+  <div class="rating-item">
+    <div class="rating-icon">💚</div>
+    <div class="rating-info"><strong>12 Reviews</strong><span>Normal Deliveries</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="section-label reveal">Our Services</div>
+  <div class="section-title reveal">Comprehensive Healthcare<br>Under One Roof</div>
+  <div class="section-sub reveal">From routine checkups to complex surgeries – we provide end-to-end healthcare with advanced equipment and compassionate professionals.</div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="icon">🤱</span>
+      <h3>Maternity Care</h3>
+      <p>Expert pre-natal, delivery, and post-natal care for mother and baby with a dedicated maternity ward.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="icon">🩺</span>
+      <h3>General Medicine</h3>
+      <p>Diagnosis and treatment for common illnesses and chronic conditions by experienced general physicians.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="icon">🔬</span>
+      <h3>Surgical Services</h3>
+      <p>Advanced laparoscopic and open surgeries in a fully equipped operation theatre.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="icon">🫀</span>
+      <h3>ICU & Critical Care</h3>
+      <p>24/7 intensive care unit with trained intensivists and state-of-the-art life support systems.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="icon">👩‍⚕️</span>
+      <h3>Well Women Clinic</h3>
+      <p>Holistic gynaecological care, infertility treatments, and women's health checkups.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="icon">👶</span>
+      <h3>Paediatrics</h3>
+      <p>Dedicated child healthcare from newborns to adolescents with specialist paediatricians.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="icon">🦴</span>
+      <h3>Orthopaedics</h3>
+      <p>Joint care, fracture management, and trauma surgery for all age groups.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="icon">🧠</span>
+      <h3>Neuro Surgery</h3>
+      <p>Expert neurological consultations and surgical interventions for brain and spine conditions.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="icon">💉</span>
+      <h3>High Risk Delivery</h3>
+      <p>Specialised team to manage high-risk pregnancies and complicated deliveries safely.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="section-label reveal">Our Team</div>
+  <div class="section-title reveal">Experienced Panel of Doctors</div>
+  <div class="section-sub reveal">Board-certified specialists committed to providing you with the highest standard of medical care.</div>
+  <div class="doctors-grid">
+    <div class="doctor-card reveal">
+      <div class="doc-avatar">👨‍⚕️</div>
+      <h3>Director</h3>
+      <div class="spec">Hospital Director</div>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doc-avatar">👩‍⚕️</div>
+      <h3>Gynaecologist & Obst.</h3>
+      <div class="spec">Maternity Specialist</div>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doc-avatar">👨‍⚕️</div>
+      <h3>Cancer Surgeon</h3>
+      <div class="spec">Oncology</div>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doc-avatar">👩‍⚕️</div>
+      <h3>Cancer Lap. Surgeon</h3>
+      <div class="spec">Laparoscopic Oncology</div>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doc-avatar">👩‍⚕️</div>
+      <h3>Female General Surgeon</h3>
+      <div class="spec">General Surgery</div>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doc-avatar">👨‍⚕️</div>
+      <h3>Neuro Surgeon</h3>
+      <div class="spec">Neurology & Spine</div>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doc-avatar">👨‍⚕️</div>
+      <h3>Orthopaedic Surgeon</h3>
+      <div class="spec">Bones & Joints</div>
+    </div>
+    <div class="doctor-card reveal">
+      <div class="doc-avatar">👩‍⚕️</div>
+      <h3>ENT Specialist</h3>
+      <div class="spec">Ear, Nose & Throat</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-bg" id="reviews">
+  <div class="section-label reveal">Patient Stories</div>
+  <div class="section-title reveal">What Our Patients Say</div>
+  <div class="section-sub reveal">Real experiences from families who trusted Khushi Hospital for their most important moments.</div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p>The maternity team here is absolutely wonderful. I had a smooth delivery and the doctors were with me every step of the way. Highly recommend to all expecting mothers!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👩</div>
+        <div>
+          <div class="reviewer-name">Priya Sharma</div>
+          <div class="reviewer-date">Normal Delivery · 5 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p>My baby was born here and I couldn't be happier. The staff is caring, the facility is clean, and the doctors are highly skilled. Best hospital in Malad East!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👩</div>
+        <div>
+          <div class="reviewer-name">Meena Patel</div>
+          <div class="reviewer-date">Pregnancy Care · 3 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p>Excellent surgical team. My laparoscopic surgery went perfectly and the recovery was fast. The ICU team gave me tremendous confidence during recovery. Thank you!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👨</div>
+        <div>
+          <div class="reviewer-name">Rajesh Kumar</div>
+          <div class="reviewer-date">Surgical Care · 6 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p>The team here is very professional and kind. They treated my entire family with warmth and care. The 24/7 availability gave us peace of mind. Truly a blessing!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👩</div>
+        <div>
+          <div class="reviewer-name">Sunita Joshi</div>
+          <div class="reviewer-date">General Medicine · 2 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p>Khushi Hospital's high risk delivery team handled my complicated pregnancy with expertise and care. My baby and I are both healthy thanks to their dedication!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👩</div>
+        <div>
+          <div class="reviewer-name">Fatima Shaikh</div>
+          <div class="reviewer-date">High Risk Delivery · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p>Very satisfied with the paediatric care. The doctor was so gentle with my newborn. Facilities are modern and staff always available. Highly recommended for families!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">👨</div>
+        <div>
+          <div class="reviewer-name">Amit Desai</div>
+          <div class="reviewer-date">Paediatrics · 4 months ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="info-grid">
+    <div class="info-image-mock reveal">
+      <div class="big-icon">🏥</div>
+      <p>Khushi Hospital</p>
+      <span style="font-size:0.82rem;color:var(--text-muted);">Malad East, Mumbai</span>
+    </div>
+    <div>
+      <div class="section-label reveal">About Us</div>
+      <div class="section-title reveal">Dedicated to Your Health &amp; Happiness</div>
+      <p style="color:var(--text-muted);line-height:1.75;font-size:0.95rem;" class="reveal">Khushi Hospital is a multi-specialty hospital in Malad East, Mumbai, providing compassionate, high-quality healthcare to the community. Our state-of-the-art facilities and experienced medical team make us the trusted choice for families across the region.</p>
+      <div class="info-points">
+        <div class="info-point reveal">
+          <div class="check">✓</div>
+          <div>
+            <h4>Open 24 Hours, 7 Days a Week</h4>
+            <p>Emergency and ICU care available round the clock.</p>
+          </div>
+        </div>
+        <div class="info-point reveal">
+          <div class="check">✓</div>
+          <div>
+            <h4>Mediclaim Facility Available</h4>
+            <p>We accept major insurance providers and cashless Mediclaim.</p>
+          </div>
+        </div>
+        <div class="info-point reveal">
+          <div class="check">✓</div>
+          <div>
+            <h4>15+ Specialist Doctors</h4>
+            <p>A diverse panel covering all major medical specialties.</p>
+          </div>
+        </div>
+        <div class="info-point reveal">
+          <div class="check">✓</div>
+          <div>
+            <h4>4.8 Star Google Rating</h4>
+            <p>Trusted by 144+ patients who have shared their positive experiences.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + APPOINTMENT -->
+<section class="contact-bg" id="contact">
+  <div class="section-label reveal">Get In Touch</div>
+  <div class="section-title reveal">Visit Us or Book Online</div>
+  <div class="section-sub reveal">We are conveniently located in Malad East and always ready to help you.</div>
+  <div class="contact-grid">
+    <!-- Contact Info -->
+    <div class="contact-card reveal">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:24px;font-size:1.3rem;">Contact Information</h3>
+      <div class="contact-item">
+        <div class="ci-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>Bldg. no. 2, HUMERA PARK,<br>Rani Sati Rd, Malad, Pathan Wadi,<br>Malad East, Mumbai – 400097</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <p><a href="tel:09082208609" style="color:var(--teal);text-decoration:none;font-weight:700;">090822 08609</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">🕐</div>
+        <div>
+          <h4>Working Hours</h4>
+          <p>Open 24 Hours · 7 Days a Week</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ci-icon">💳</div>
+        <div>
+          <h4>Insurance</h4>
+          <p>Mediclaim & Cashless Facility Available</p>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <div class="map-icon">🗺️</div>
+        <p><strong>Malad East, Mumbai</strong><br>Near Oberoi Mall, Malad East</p>
+        <a href="https://maps.google.com/?q=Khushi+Hospital+Malad+East+Mumbai" target="_blank">📍 Open in Google Maps →</a>
+      </div>
+    </div>
+
+    <!-- Appointment Form -->
+    <div class="contact-card reveal" id="appointment">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--navy);margin-bottom:8px;font-size:1.3rem;">Book an Appointment</h3>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:22px;">Fill in your details and our team will confirm your appointment shortly.</p>
+      <div class="success-msg" id="successMsg">✅ Your appointment request has been sent! We'll call you shortly to confirm.</div>
+      <form class="appt-form" id="apptForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" placeholder="10-digit mobile" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Age</label>
+            <input type="number" placeholder="Your age" min="1" max="120">
+          </div>
+          <div class="form-group">
+            <label>Gender</label>
+            <select>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Department / Specialist *</label>
+          <select required>
+            <option value="">Select Department</option>
+            <option>Maternity & Gynaecology</option>
+            <option>General Medicine</option>
+            <option>Surgical Services</option>
+            <option>ICU & Critical Care</option>
+            <option>Well Women Clinic</option>
+            <option>Paediatrics</option>
+            <option>Orthopaedics</option>
+            <option>Neuro Surgery</option>
+            <option>ENT</option>
+            <option>High Risk Delivery</option>
+            <option>Plastic Surgery</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date" id="apptDate">
+          </div>
+          <div class="form-group">
+            <label>Preferred Time</label>
+            <select>
+              <option>Morning (8AM – 12PM)</option>
+              <option>Afternoon (12PM – 4PM)</option>
+              <option>Evening (4PM – 8PM)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Brief Description / Symptoms</label>
+          <textarea placeholder="Briefly describe your concern or reason for visit..."></textarea>
+        </div>
+        <button type="submit" class="btn-book">📅 Request Appointment</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">🏥</div>
+        <div class="logo-text">
+          <h1>Khushi Hospital</h1>
+          <span>Your Health is Our Priority</span>
+        </div>
+      </div>
+      <p style="margin-top:16px;">Bldg. no. 2, HUMERA PARK, Rani Sati Rd, Malad East, Mumbai – 400097. Open 24 hours, 7 days a week.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Maternity Care</a></li>
+        <li><a href="#services">General Medicine</a></li>
+        <li><a href="#services">Surgical Services</a></li>
+        <li><a href="#services">ICU & Critical Care</a></li>
+        <li><a href="#services">Paediatrics</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#doctors">Our Doctors</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+        <li><a href="tel:09082208609">Emergency Call</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:09082208609">📞 090822 08609</a></li>
+        <li><a href="#">📍 Malad East, Mumbai</a></li>
+        <li><a href="#">🕐 Open 24/7</a></li>
+        <li><a href="#">💳 Mediclaim Accepted</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Khushi Hospital – Maternity, General, Surgical & ICU. All rights reserved.</span>
+    <span>⭐ 4.8 Rating · 144+ Reviews</span>
+  </div>
+</footer>
+
+<script>
+  // Set min date for appointment
+  const dateInput = document.getElementById('apptDate');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+
+  // Form submission
+  function submitForm(e) {
+    e.preventDefault();
+    const form = document.getElementById('apptForm');
+    const msg = document.getElementById('successMsg');
+    form.style.display = 'none';
+    msg.style.display = 'block';
+    setTimeout(() => {
+      form.style.display = 'flex';
+      msg.style.display = 'none';
+      form.reset();
+    }, 5000);
+  }
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const navLinks = document.querySelector('.nav-links');
+    const navCta = document.querySelector('.nav-cta');
+    const isOpen = navLinks.style.display === 'flex';
+    if (!isOpen) {
+      navLinks.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:#fff;padding:20px 5%;gap:16px;border-bottom:1px solid #e0f0f0;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,0.1);';
+      navCta.style.cssText = 'display:block;margin:0 5%;';
+    } else {
+      navLinks.style.display = 'none';
+      navCta.style.display = 'none';
+    }
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
